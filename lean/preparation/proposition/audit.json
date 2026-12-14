@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "印本第 464 页先举三、四、五边形，现代表述取 n=3 为首例。n=2 不会因自然数减法截断而被纳入。",
+      "clause": "size-domain",
+      "conclusion": "对每个允许的 n 都要求 IsLeast，而已验证几个小 n 只解决相应实例。双语题面都保留了全称范围。",
+      "definitions": "边数自然数与不小于 3 的整数一一对应。因守卫排除了 0、1、2，指数中的 n−2 与通常整数运算相同。",
+      "dependencies": "Lean 使用自然数的顺序、减法、乘方与加法。边数符号及守卫写在本地目标末尾，无需外部阈值定义。",
+      "hypotheses": "3≤n 是整个 IsLeast 断言的前提，输入点集的一般位置条件由内部 forces 处理，两者各有作用域。",
+      "nonvacuity": "n=3 满足守卫且给出明确的阈值 3。一般位置的三点可取为不共线三角形，该例有实际输入。",
+      "quantifiers": "最外层先对每个 n 全称量化，守卫 3≤n 成立后才要求该 n 的最小点数。每个 n 分别确定自己的阈值。",
+      "scope_and_credit": "Erdős 与 Szekeres 在印本第 464 页从小例推广到该公式，Klein 提出的更一般选点问题在第 463 页。https://www.numdam.org/item/CM_1935__2__463_0.pdf#page=3",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "N=0、1、2 时也有相应点集，故可以检验这些 N。对于 n≥3，它们的子集基数不足，无法成为保证值。",
+      "clause": "input-cardinality",
+      "conclusion": "forces n N 对每个合格的 P 要求能选出 Q。超过 N 的合格输入可先任选 N 点，再在这个子集中应用保证。",
+      "definitions": "EuclideanSpace ℝ (Fin 2) 给出实平面的两个坐标。Finset 代表有限集合，P.card 只计不同点。",
+      "dependencies": "依赖 Mathlib 的 EuclideanSpace 与 Finset.card。恰好与至少两种表述的等价使用有限集按基数取子集。",
+      "hypotheses": "本分句要求输入恰有 N 个不同点且处于一般位置。基数条件约束外层 P，后续 Q 还有独立的基数条件。",
+      "nonvacuity": "可取横坐标互异的 N 个抛物线点形成一般位置输入，任意 N 的全称命题都有具体的定义域实例。",
+      "quantifiers": "在固定 n 与 N 后，∀ P 遍历同一平面中的所有有限点集。P.card=N 与一般位置成立时才要求见证。",
+      "scope_and_credit": "印本第 463 页用至少 N 点提出一般问题。冻结题面用恰好 N 个点表述同一保证。https://www.numdam.org/item/CM_1935__2__463_0.pdf#page=2",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "少于三个点时该条件成立，因为没有两两不同的成员三元组。对恰有三点的输入，只需这三个点不共线。",
+      "clause": "general-position",
+      "conclusion": "不共线是输入 P 的前提。通过 P 的子集关系，选中的 Q 自动继承一般位置，每一组三点仍满足条件。",
+      "definitions": "Collinear ℝ 对三点组成的实仿射点集判平面共线。否定它恰是中文所说任意三个不同的点不共线。",
+      "dependencies": "与固定上游 NonTrilinear 展开的 Triplewise 条件相同，包含成员、三项互异及 ¬ Collinear ℝ。https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjecturesForMathlib/Geometry/2d.lean#L58-L61",
+      "hypotheses": "a≠b、b≠c、a≠c 都是蕴含前件。重复取点不会触发条件，且离开 P 的点也不会被该条件约束。",
+      "nonvacuity": "三点共线构型被排除，任一非退化三角形是合格输入。该谓词在三点时确实对输入施加限制。",
+      "quantifiers": "∀ a b c 在每个给定 P 的假设内部。三个点各自属于 P 且三对互异时，才要求它们不在同一直线上。",
+      "scope_and_credit": "印本第 463 页的 Klein 四边形命题明说任三点不在同一直线上。第 464 页精确公式之后的凸多边形定义放宽仍与一般位置题面相容。https://www.numdam.org/item/CM_1935__2__463_0.pdf#page=2",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "当 n=N 时，有限子集 Q 必等于 P。当 N<n 时，基数单调性排除任何这样的 Q。",
+      "clause": "polygon-subset",
+      "conclusion": "英文 contains the vertices 指可以从 P 中选出完整的顶点集。Lean 的基数、包含与凸位置三个合取项同时约束同一见证。",
+      "definitions": "Q.card=n 固定所选点的数量，集合包含关系把每个候选顶点限制在 P 内，最后的凸包条件判定这些点处于凸位置。",
+      "dependencies": "固定上游 HasConvexNGon 的展开同样存在一个 Finset，要求基数、集合包含和 ConvexIndep。https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjecturesForMathlib/Geometry/2d.lean#L77-L83",
+      "hypotheses": "n≥3 在外层守卫中。P 的基数条件和一般位置条件满足后才能要求一个 Q，Q 通过包含关系继承一般位置。",
+      "nonvacuity": "在三角形例中可取 Q=P。一般的 P 若有内部点，证明可以选取处于凸位置的真子集，存在量词保留了此选择。",
+      "quantifiers": "每个满足前提的 P 各自有一个存在量化的 Q。Q 可以随 P 改变，后面的 q 全称量化仅遍历这个 Q。",
+      "scope_and_credit": "这个分句保留了 Klein 一般问题中从给定点集中选点组成凸多边形的要求。1935 年论文证明存在保证值。https://www.numdam.org/item/CM_1935__2__463_0.pdf#page=2",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "三个不共线点各自不在另外两点的线段内。若 q 在其余点张成的边或内部，包含关系立即使其失去顶点资格。",
+      "clause": "hull-vertices",
+      "conclusion": "每个所选点都是自身子集凸包的顶点。P 中未选的点可位于该多边形内部，目标的凸包只对 Q 取。",
+      "definitions": "有限点集凸包的顶点恰是无法由其余生成点作凸组合得到的点。q∉convexHull ℝ (Q∖{q}) 正是这个判据。",
+      "dependencies": "使用实凸包与集合差的语义。固定上游 ConvexIndep 逐字使用同样的删点凸包判据。https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjecturesForMathlib/Geometry/2d.lean#L74-L83",
+      "hypotheses": "有限性来自 Q 的 Finset 类型，平面与无三点共线由 Q⊆P 继承。n≥3 确保所得凸包有二维多边形的意义。",
+      "nonvacuity": "非共线三角形满足三次检查。三角形三个顶点加一个内部点时，全四点的该条件失败，内部点给出具体失败见证。",
+      "quantifiers": "对已选定的 Q，逐个检查每个 q∈Q。每次只删去本次检查的 q，再对 Q 的其余点取实凸包。",
+      "scope_and_credit": "题面中的现代凸包术语解释所选顶点。Baek 与 Balko 的 2026 年摘要也将凸位置解释为凸多边形的顶点。https://doi.org/10.1016/j.jcta.2026.106195",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "即使仅知道 m 是下界，也可能最小保证值更大。n=3 时 m=3 必须确实可达，并同时排除 0、1、2。",
+      "clause": "exact-threshold",
+      "conclusion": "设 m=2^(n−2)+1，则 m∈{N | forces n N} 给 N₀(n)≤m，m 是该集合的下界给 m≤N₀(n)，合起来是原刊等式。",
+      "definitions": "IsLeast 展开为候选值属于集合且候选值属于该集合的下界。给定集合正是满足 forces n N 的自然数点数。",
+      "dependencies": "核对 Mathlib 固定定义中 IsLeast 的两个合取项，以及固定 E107 的 cardSet 和 f。https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Order/Bounds/Defs.lean#L42-L46 https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/ErdosProblems/107.lean#L35-L51",
+      "hypotheses": "n≥3 保证指数与点数的预期含义。成为保证值取决于所有恰有该点数的合格 P 是否都给出 Q。",
+      "nonvacuity": "IsLeast 的成员条件排除了空保证集上的虚满足。1935 年已给每个 n 的有限保证，故固定上游 sInf 在这里是实际最小值。",
+      "quantifiers": "∀ n 逐一断定精确阈值。IsLeast 内部又对保证值集合的所有 N 要求候选值不大于 N。",
+      "scope_and_credit": "Numdam PDF 第 3 页即印本第 464 页，公式位于放宽凸多边形定义的段落之前。1935 年两位作者共同刊载，1961 年 Erdős 回顾将公式归功 Szekeres。https://www.numdam.org/item/CM_1935__2__463_0.pdf#page=3 https://users.renyi.hu/~p_erdos/1961-22.pdf#page=25",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "m=17、n=6 的保证由已知计算机证明覆盖。n=7 时这里要求恰有 33 个平面点，普遍保证仍是研究问题。",
+      "clause": "forcing-at-threshold",
+      "conclusion": "证明保证一侧须覆盖每个合格 P。反证只需给一个允许的 n 及一个合格的 m 点 P，并证明 P 中每个 n 点子集都无法满足凸位置条件。",
+      "definitions": "IsLeast 的第一项是 m 属于保证值集合，代入 forces n m 就得到英文和中文所问的候选点数处的保证。",
+      "dependencies": "依赖 IsLeast 的成员条件与 forces 的展开。Suk 定理 1.1 及 Holmsen 等的定理 1.3 分别给出指数为 n+O(n^(2/3) log n) 和 n+O(√(n log n)) 的通用上界。https://arxiv.org/pdf/1604.08657v2#page=1 https://arxiv.org/pdf/1710.11415v3#page=3",
+      "hypotheses": "P 必须恰有 m 个点，且三点互异时不共线。一个反例也必须同时满足这两个前提并避开所有合格 Q。",
+      "nonvacuity": "对每个 m 都有一般位置输入。能举出某个恰有 m 点而含凸 n 边形的集合，只能展示一个实例。",
+      "quantifiers": "对每个 n≥3，m 的集合成员资格展开成对每个合格的 m 点平面集都存在一个相应的 n 点见证。",
+      "scope_and_credit": "Szekeres 与 Peters 2006 年证明六边形的 17 点保证。Baek 与 Balko 的 33 顶点反例属于二色有序三元超图，其结论没有给出满足本项平面假设的点集。https://doi.org/10.1017/S144618110000300X https://doi.org/10.4230/LIPIcs.SoCG.2025.13",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=3 时两个点即为少一点的构型。n=7 时，32 点避开只建立下界，满足相同几何条件的 33 点避开才会推翻候选保证。",
+      "clause": "minimality-witness",
+      "conclusion": "m−1 点构型通过取更小子集排除所有 N<m 的保证。它确立下界，外加候选点数的保证才得到最小保证值的等式。",
+      "definitions": "IsLeast 的第二项排除小于 m 的一切保证值。对 m−1 的 forces 取否定，经典量词否定正给出该基数的一般位置避开构型。",
+      "dependencies": "从 IsLeast 到存在性使用经典量词否定，从单个见证回到最小性使用有限集取子集以及一般位置、避开性对子集的保持。",
+      "hypotheses": "n≥3 时 m 为正且 m−1=2^(n−2)。避开构型和它的任意子集均须处于一般位置。若某子集含凸 n 边形，原构型也含有它。",
+      "nonvacuity": "Erdős 与 Szekeres 1960/1961 年给出了逐个 n 的实际构造。其点处于一般位置并且基数恰为 2^(n−2)。",
+      "quantifiers": "对每个固定 n 要求存在一个恰有 m−1 点的合格 P，使该 P 中每个 n 点子集都不能作为 Q 的见证。",
+      "scope_and_credit": "通用下界构造由 Erdős 和 Szekeres 1960/1961 年第 2 节给出。刊本使用超过其参数的计数约定，转换回 1935 年阈值须加一。https://users.renyi.hu/~p_erdos/1960-09.pdf#page=2",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "05730ae8eaa990d13b050c53ca78b54aad838b50fa0a4251910e650cb725c1e1",
+  "repository": "lean4human/L4H-20261214-104005-7A6C-ErdosSzekeresConvexPolygonThreshold",
+  "reviewer_operation": "site-review-h0OsO5M6WHkAJ6yZN3oSvbgZLF8xlu33SZcQ0ZBciJ8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "主来源是 Compositio Mathematica 第 2 卷（1935）463–470 页。已直接查看 Numdam PDF 第 3 页的图像。印本第 464 页页首为 “We might conjecture therefore that N₀(n) = 2ⁿ⁻² + 1, but the limits given by our proofs are much larger.” 精确等式紧接小例，位于放宽凸多边形定义的段落上方。前一页记载 Klein 的无三点共线四边形命题、一般阈值问题及最小 N 的记号。原核读登记的匈牙利院方扫描无 Numdam 封页，印本第 464 页在其 PDF 第 2 页。E107 索引复述的是同一平面等式，原刊证明的是保证值的存在并给出较大的上界。https://www.numdam.org/item/CM_1935__2__463_0.pdf#page=3 https://users.renyi.hu/~p_erdos/1935-01.pdf#page=2\n\n冻结坐标为修订 3、源码 4ba7cba95815c991bf8ec5eb858abf2f8896cc5e。管理员登记与冻结题面的英文和中文标题、题面、假设及来源逐字相同，登记 Lean 正文与目标定义的括号内正文逐字相同，本地目标 SHA-256 与冻结摘要一致。实现回执的双语四字段、题源引文、分类、归功和 Lean 表达与冻结登记相同，冻结管理译文另带对应的学科标签。用指定 KaTeX 0.19.1 严格模式检查了实际两种语言各 11 处题面公式和 2 处假设公式，共 26 处，全部渲染成功。MathML 确认 N 的零下标和指数 n−2 的分组。当前分类与引文均可支持，审查未提出内容更正。\n\n归功按文献区分。Klein 提出一般问题并证明五点中可选四边形。1935 年第 463 页把五边形精确值归功于 Makai，两位作者在第 464 页共同刊载猜想。Erdős 1961 年印本第 245 页第 5 项回顾称 Szekeres 提出公式，并把五边形精确值归功于 Makai 与 Turán。Szekeres 与 Peters 2006 年论文证明 17 点强制凸六边形，与 16 点避开构型合得精确值。该论文摘要另将其所论的 17 点版本追溯到 1932 年的 Klein-Szekeres。登记对一般问题、刊本共同署名和精确公式归功的描述分别依据 1935 年原刊及 1961 年回顾。https://www.numdam.org/item/CM_1935__2__463_0.pdf#page=3 https://users.renyi.hu/~p_erdos/1961-22.pdf#page=25 https://doi.org/10.1017/S144618110000300X\n\n对每个 n≥3，令 m=2^(n−2)+1。已知通用平面构造落在 m−1，故可得最小保证值至少为 m。1935 年第 470 页的组合数上界、Suk 定理 1.1 的渐近上界与 Holmsen 等定理 1.3 的伪构形上界均可用于原平面问题。上述充分点数的通用估计仍留有达到 m 的缺口。已知精确值 3、5、9、17 对应 n=3 至 6。2026 年 Baek 与 Balko 的期刊摘要仍称一般平面猜想开放，且其工作证明分裂多边形的精确阈值和可分解点集的受限结论。2025 年会议版定理 7 在任意二色有序完全三元超图中构造避开弱七边形的 33 顶点例，Balko 与 Valtr 先前给出了避开强七边形的同规模抽象反例。由平面点产生的三元组方向着色须满足附加几何约束。用于否证本题的 33 点例需要实平面一般位置的可实现见证。https://users.renyi.hu/~p_erdos/1960-09.pdf#page=2 https://www.numdam.org/item/CM_1935__2__463_0.pdf#page=9 https://arxiv.org/pdf/1604.08657v2#page=1 https://arxiv.org/pdf/1710.11415v3#page=3 https://doi.org/10.1016/j.jcta.2026.106195 https://doi.org/10.4230/LIPIcs.SoCG.2025.13\n\n固定 Apache-2.0 Formal Conjectures 修订 9bc65daced6ad17f08f3fada894af359ce75c38b 第 50–51 行的 Erdos107.erdos_107 是同范围的精确等式声明，证明占位为 sorry。n≥3 时借已知非空性，sInf(cardSet n) 的等式与本站 IsLeast 等价。第 58–59 行链接到 Apache-2.0 的固定 Linmiao Xu 存在性证明声明 nonempty_cardSet。Palomar v1 登记的 Apache-2.0 源修订 692290e62297e3006ed166a52d158d331e705677 中 Erdos107.Palomar.ersz_bounds 的结论是通用下界与组合数上界。两项是公开的部分成果，给出存在性和区间，覆盖范围达不到原问的通用精确等式或其否定。https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/ErdosProblems/107.lean#L50-L59 https://github.com/linrock/math-proofs/blob/cd3cf0b176e95209584bf35555a7c0e501255f6e/erdos-107/Solution.lean#L59 https://data.palomar-registry.org/entries/PALOMAR-2026-11-27-000086-v1.json\n\n就已核读的固定材料，尚无覆盖原问的完整外部解答。本站证明入口的正向声明应给出 wishpool_target_prop，否证入口应给出其逻辑否定。已知通用下界意味着数学上的否证须推翻某个允许 n 的候选点数保证。本次交付是冻结题面的独立准入审查。证明验收仍须核对本站对应题仓、PR 和固定提交的必需 CI，及来自同一运行编号和尝试的必需产物。本次 Lean 部分为源码静态核对。",
+  "source_digest": "89d669b25b5a73a71f134ec62b008c5eea39b6a38ca7856fee3034efcfe30068",
+  "target_id": "proposition"
+}

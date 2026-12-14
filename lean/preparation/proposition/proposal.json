@@ -1,0 +1,118 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each integer $n\\ge 3$",
+      "id": "size-domain",
+      "lean_fragment": "∀ n : ℕ, 3 ≤ n →\n  IsLeast {N : ℕ | forces n N} (2 ^ (n - 2) + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "实平面内任意 $N$ 个处于一般位置的点",
+      "id": "input-cardinality",
+      "lean_fragment": "let Plane := EuclideanSpace ℝ (Fin 2)\nlet forces : ℕ → ℕ → Prop := fun n N =>\n  ∀ P : Finset Plane, P.card = N →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "General position means that no three distinct points are collinear.",
+      "id": "general-position",
+      "lean_fragment": "(∀ a b c : Plane, a ∈ (P : Set Plane) → b ∈ (P : Set Plane) →\n      c ∈ (P : Set Plane) → a ≠ b → b ≠ c → a ≠ c →\n        ¬ Collinear ℝ ({a, b, c} : Set Plane))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "every set of $N$ points in the real plane in general position contains the vertices of a convex $n$-gon.",
+      "id": "polygon-subset",
+      "lean_fragment": "∃ Q : Finset Plane, Q.card = n ∧ (Q : Set Plane) ⊆ (P : Set Plane) ∧\n      (∀ q ∈ (Q : Set Plane), q ∉ convexHull ℝ ((Q : Set Plane) \\ {q}))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "选出的 $n$ 个点构成一个凸 $n$ 边形，当且仅当每个点都是这组点的凸包顶点。",
+      "id": "hull-vertices",
+      "lean_fragment": "∀ q ∈ (Q : Set Plane), q ∉ convexHull ℝ ((Q : Set Plane) \\ {q})",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "对所有 $n\\ge 3$，是否都有 $N_0(n)=2^{n-2}+1$？",
+      "id": "exact-threshold",
+      "lean_fragment": "∀ n : ℕ, 3 ≤ n →\n  IsLeast {N : ℕ | forces n N} (2 ^ (n - 2) + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "must a convex $n$-gon occur in every such set of $2^{n-2}+1$ points",
+      "id": "forcing-at-threshold",
+      "lean_fragment": "∀ n : ℕ, 3 ≤ n →\n  IsLeast {N : ℕ | forces n N} (2 ^ (n - 2) + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "是否存在 $2^{n-2}$ 个这样的点，其中选不出任何凸 $n$ 边形的顶点？",
+      "id": "minimality-witness",
+      "lean_fragment": "∀ n : ℕ, 3 ≤ n →\n  IsLeast {N : ℕ | forces n N} (2 ^ (n - 2) + 1)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-4ba7cba95815c991bf8ec5eb858abf2f8896cc5e",
+  "reading": {
+    "en": {
+      "contribution": "A proof would establish for every polygon size that the proposed threshold forces a convex polygon and that one fewer point can avoid it. The known lower bound establishes minimality once the forcing statement is proved. A general-position planar set at the proposed threshold that avoids the required polygon would disprove the conjecture.",
+      "credit": "Esther Klein posed the general problem and proved the quadrilateral case. Paul Erdős and George Szekeres jointly published the formula in 1935. The paper credits Makai for the pentagon case. Erdős’s 1961 account credits Szekeres with the formula and Makai and Turán with the pentagon case. Erdős and Szekeres supplied the general lower-bound construction, and Szekeres and Lindsay Peters established the hexagon case.",
+      "motivation": "The Happy Ending Problem asks how many planar points guarantee a convex polygon of a prescribed size. The conjecture gives a single exact threshold for every number of sides.",
+      "statement": "For each integer $n\\ge 3$, let $N_0(n)$ be the least integer $N$ such that every set of $N$ points in the real plane in general position contains the vertices of a convex $n$-gon. Is $N_0(n)=2^{n-2}+1$ for every $n\\ge 3$? Equivalently, must a convex $n$-gon occur in every such set of $2^{n-2}+1$ points, and does there exist such a set of $2^{n-2}$ points containing no convex $n$-gon?",
+      "title": "Erdős–Szekeres Exact Threshold Conjecture (Happy Ending Problem)"
+    },
+    "zh": {
+      "contribution": "证明须对每个边数说明候选点数足以保证凸多边形出现，并说明少一个点时存在避开构型。通用下界已经给出最小性所需的构造，只要再证明候选点数处的保证即可得到等式。在某个边数的候选阈值上找到避开该多边形的一般位置平面点集，就能否证猜想。",
+      "credit": "埃丝特·克莱因提出一般问题并证明四边形情形。保罗·埃尔德什和乔治·塞凯赖什于 1935 年共同刊载精确公式，刊本将五边形情形归功于Makai。埃尔德什在 1961 年回顾中将公式归功于塞凯赖什，将五边形情形归功于Makai和Turán。埃尔德什和塞凯赖什给出通用下界构造，塞凯赖什和林赛·彼得斯解决了六边形情形。",
+      "motivation": "快乐结局问题问，给定凸多边形的边数，实平面上至少需要多少个一般位置的点才能保证选出它的顶点。这个猜想为每个边数给出一个精确阈值。",
+      "statement": "对每个整数 $n\\ge 3$，令 $N_0(n)$ 为满足下述条件的最小整数 $N$。实平面内任意 $N$ 个处于一般位置的点都包含一个凸 $n$ 边形的顶点。对所有 $n\\ge 3$，是否都有 $N_0(n)=2^{n-2}+1$？等价地，任取 $2^{n-2}+1$ 个这样的点，是否一定能选出一个凸 $n$ 边形的顶点？是否存在 $2^{n-2}$ 个这样的点，其中选不出任何凸 $n$ 边形的顶点？",
+      "title": "快乐结局问题的精确阈值猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-104005-7A6C-ErdosSzekeresConvexPolygonThreshold",
+  "review_scope": {
+    "boundary_cases": "n=3 时，自然数减法给 3−2=1，阈值为 3。三点不共线便构成三角形，两点无法给出三点子集。n=4、5、6 的已知精确阈值依次为 5、9、17。n<3 不进入断言，N=0、1、2 仍可作为候选保证值被排除。",
+    "correspondence": {
+      "conclusion": "对每个允许的 n，m=2^(n−2)+1 是保证点数集合的最小元。m 自身必须保证选出一个有 n 个点的凸位置子集。任何较小的自然数都不具有该保证。",
+      "correspondence": "英文和中文表达相同的全称保证和逐个 n 的存在性见证。恰好 N 点的保证可用取子集推广到至少 N 点。取子集也保持避开性质，所以 m−1 点的避开构型排除所有更小点数。反过来，IsLeast 使 m−1 不在保证值集合中，其否定展开即所需避开构型。",
+      "definitions": "Plane 是二维实欧氏空间。一般位置是在输入点集内任意三个不同点不共线。有限子集 Q 的每个点都在删除该点后剩余点集的凸包之外，等价于这些点全是 Q 的凸包顶点。",
+      "hypotheses": "每个 n 是不小于 3 的整数。forces 针对任意满足恰有 N 个点且处于一般位置的有限平面点集。三点成员条件和三项不等式全部处在同一假设内。没有另加坐标、尺度、正则性或排序条件。",
+      "reviewer": "site-review-h0OsO5M6WHkAJ6yZN3oSvbgZLF8xlu33SZcQ0ZBciJ8",
+      "scope": "本题覆盖所有 n≥3 的有限实平面点集，分类为几何、组合数学、研究论文、猜想和 Erdős 问题，登记为 open-question。已知精确值包括 n=3、4、5、6，通用下界已证，任意平面点集的通用猜想上界仍开放。分裂多边形、可分解点集和抽象有序超图是文献分析的不同范围。https://doi.org/10.1016/j.jcta.2026.106195",
+      "source_statement": "Numdam 刊本第 463 页先记录 Klein 的一般问题，区分保证值存在与其最小值。第 464 页页首明写 N₀(n)=2^(n−2)+1，下一段才讨论放宽凸多边形定义。固定双语题面按现代一般位置表述重述此等式，并把最小性展开为保证和避开。https://www.numdam.org/item/CM_1935__2__463_0.pdf#page=3"
+    },
+    "dependencies": "目标文件只导入 Mathlib。语义核对依据固定源码中 EuclideanSpace、Collinear、convexHull 与 IsLeast 的定义。与上游取 sInf 的写法比较时，使用 1935 年存在性定理得到的非空性。候选未附本题证明验收回执，静态审查与本站按固定提交运行的 Lean 内核及正式 CI 验收各有独立证据。",
+    "domains": "n、N 与候选阈值均为自然数。整数题面在 n≥3 的范围与自然数相同。有限集基数恒非负，负点数没有几何含义。P 和 Q 的点都取自 EuclideanSpace ℝ (Fin 2)，基数由 Finset.card 计数。",
+    "nonvacuity": "每个非负点数都可在抛物线 y=x² 上取到相应数量的一般位置点。非竖直线最多与抛物线交于两点，竖直线至多交于一点。经典存在性定理保证每个 n≥3 的保证值集合非空，IsLeast 还直接要求给定候选值属于该集合。",
+    "preparer": "site-publication-4ba7cba95815c991bf8ec5eb858abf2f8896cc5e",
+    "reviewer": "site-review-h0OsO5M6WHkAJ6yZN3oSvbgZLF8xlu33SZcQ0ZBciJ8",
+    "source_sha256": "89d669b25b5a73a71f134ec62b008c5eea39b6a38ca7856fee3034efcfe30068",
+    "target_digest": "dc2a6217cd044df68cc27d2778a8bb0fd38a7c617c5e5398a40c03438b34da30"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős",
+      "George Szekeres"
+    ],
+    "locator": "Introduction, printed pp. 463–464 of A combinatorial problem in geometry (1935). The exact conjecture appears on p. 464, above the paragraph on extending the definition of a convex polygon.",
+    "path": "README.md",
+    "prior_credit": "Esther Klein posed the general convex-polygon threshold problem and proved the quadrilateral case. Paul Erdős and George Szekeres jointly stated the formula in print in 1935. In his 1961 account Erdős credits Szekeres with the formula, and Makai and Turán with the pentagon case. Erdős and Szekeres constructed the general lower-bound examples, and Szekeres and Peters proved the hexagon case.",
+    "revision": "4ba7cba95815c991bf8ec5eb858abf2f8896cc5e",
+    "sha256": "89d669b25b5a73a71f134ec62b008c5eea39b6a38ca7856fee3034efcfe30068"
+  },
+  "source_digest": "89d669b25b5a73a71f134ec62b008c5eea39b6a38ca7856fee3034efcfe30068",
+  "sources": {
+    "README.md": {
+      "sha256": "89d669b25b5a73a71f134ec62b008c5eea39b6a38ca7856fee3034efcfe30068"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\nlet Plane := EuclideanSpace ℝ (Fin 2)\nlet forces : ℕ → ℕ → Prop := fun n N =>\n  ∀ P : Finset Plane, P.card = N →\n    (∀ a b c : Plane, a ∈ (P : Set Plane) → b ∈ (P : Set Plane) →\n      c ∈ (P : Set Plane) → a ≠ b → b ≠ c → a ≠ c →\n        ¬ Collinear ℝ ({a, b, c} : Set Plane)) →\n    ∃ Q : Finset Plane, Q.card = n ∧ (Q : Set Plane) ⊆ (P : Set Plane) ∧\n      (∀ q ∈ (Q : Set Plane), q ∉ convexHull ℝ ((Q : Set Plane) \\ {q}))\n∀ n : ℕ, 3 ≤ n →\n  IsLeast {N : ℕ | forces n N} (2 ^ (n - 2) + 1)\n)\n",
+    "state": "preparing",
+    "target_digest": "dc2a6217cd044df68cc27d2778a8bb0fd38a7c617c5e5398a40c03438b34da30"
+  },
+  "target_id": "proposition"
+}
